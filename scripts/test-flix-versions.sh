@@ -15,13 +15,13 @@ while [ "$1" != -o ]; do shift; done
 printf 'wrong jar\n' > "$2"
 CURL
 chmod +x "$work/bin/curl"
-for version in 0.79.0 0.80.0; do
+for version in 0.79.0 0.80.0 0.81.0; do
   if PATH="$work/bin:$PATH" FLIXW_JAR_CACHE= FLIXW_FLIX_VERSION=$version sh "$root/spikes/common/fetch-flix.sh" "$work/jars" > "$work/out" 2> "$work/err"; then fail "$version accepted a wrong digest"; fi
   grep -q "digest mismatch for Flix $version" "$work/err" || fail "$version did not reject the digest"
   [ ! -e "$work/jars/flix-$version.jar" ] && [ ! -e "$work/jars/flix-$version.jar.part" ] || fail "$version left an unverified jar"
 done
 if PATH="$work/bin:$PATH" FLIXW_JAR_CACHE= FLIXW_FLIX_VERSION= sh "$root/spikes/common/fetch-flix.sh" "$work/default" > "$work/out" 2> "$work/err"; then fail 'default accepted a wrong digest'; fi
-grep -q 'digest mismatch for Flix 0.80.0' "$work/err" || fail 'wrong default version'
+grep -q 'digest mismatch for Flix 0.81.0' "$work/err" || fail 'wrong default version'
 if FLIXW_FLIX_VERSION=0.0.0 sh "$root/spikes/common/fetch-flix.sh" "$work/unknown" > "$work/out" 2> "$work/err"; then fail 'unknown version accepted'; fi
 grep -q 'unknown Flix version' "$work/err" || fail 'unknown version not reported'
 [ ! -e "$work/unknown" ] || fail 'unknown version created a target directory'
@@ -39,4 +39,4 @@ done
 if grep -q '^ExtraTest:' "$work/out"; then fail 'fixture selection included ExtraTest'; fi
 grep -q '^test-engine: 7 passed, 0 failed$' "$work/out" || fail 'fixture total is wrong'
 if sh "$fx/scripts/test-engine.sh" --bogus > "$work/out" 2> "$work/err"; then fail 'unknown engine argument accepted'; fi
-echo 'test-flix-versions: 22 passed, 0 failed'
+echo 'test-flix-versions: 24 passed, 0 failed'
