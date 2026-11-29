@@ -68,10 +68,12 @@ sh "$root/scripts/package.sh" 0.0.0-test >/dev/null
 sh "$root/scripts/check-sdk-package.sh" "$work/dist/plugin.jar"
 sh "$root/scripts/test-plugin.sh" "$work/dist/plugin.jar" 0.0.0-test
 sh "$root/scripts/test-paths.sh"
-# CI also runs the selected fixtures against the previous compiler.
+# CI also runs the selected fixtures against both previous supported compilers.
 if [ "${FLIXW_TEST_LEGACY:-0}" = 1 ]; then
-  FLIXW_FLIX_VERSION=0.79.0 sh "$root/scripts/test-engine.sh" --fixtures
-  FLIXW_FLIX_VERSION=0.79.0 sh "$root/scripts/test-plugin.sh" "$work/dist/plugin.jar" 0.0.0-test
+  for version in 0.79.0 0.80.0; do
+    FLIXW_FLIX_VERSION=$version sh "$root/scripts/test-engine.sh" --fixtures
+    FLIXW_FLIX_VERSION=$version sh "$root/scripts/test-plugin.sh" "$work/dist/plugin.jar" 0.0.0-test
+  done
 fi
 first=$(shasum -a 256 "$work/dist/plugin.jar" | awk '{print $1}')
 sleep 3
