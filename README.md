@@ -2,13 +2,31 @@
 
 Mutation testing for [Flix](https://flix.dev) projects, as a [flixw](https://github.com/wstein/flixw) plugin (`./flixw mutate`). Status: first version of the engine for functional code (design option 4, mutant schemata); Datalog mutation (option 6) has a first stage in the engine API (drop rule, drop fact, drop body atom; see below), no command-line option. Start with the [design document](docs/design/DESIGN.md). A typeset PDF is built by CI (`docs` workflow, `design-pdf` artifact) or locally with `sh scripts/docs.sh`.
 
-The rest of this README is the plugin template it was created from.
+The plugin runs on Java 21 and consumes flixw ABI version 1.
+See [release notes](RELEASE_NOTES.md) for the v0.1.0 scope.
 
-## flixw Java plugin template
+## Install v0.1.0
 
-A small starting point with no third-party dependency for a third-party
-[flixw](https://github.com/wstein/flixw) plugin. It produces one executable Java 21 JAR
-and consumes flixw ABI version 1.
+The following commands apply after the owner publishes the `v0.1.0` release with
+`plugin.jar` and `SHA256SUMS`. Run them in a flixw project with a compiler lock:
+
+```sh
+curl --fail --location --output SHA256SUMS \
+  https://github.com/wstein/flixw-mutate/releases/download/v0.1.0/SHA256SUMS
+./flixw plugin install mutate 0.1.0 \
+  https://github.com/wstein/flixw-mutate/releases/download/v0.1.0/plugin.jar \
+  --sha256 "$(awk '$2 == "plugin.jar" {print $1}' SHA256SUMS)"
+./flixw mutate --version
+./flixw mutate --help
+./flixw mutate
+```
+
+`SHA256SUMS` supplies the digest of the published JAR; no digest is available until
+that artifact has been built. The SDK classes are embedded, so installation does
+not require a separate SDK release.
+
+The install records the exact build in the project's `.flixw/lock.toml` when one exists.
+That record chooses an already-installed artifact; it never downloads a plugin by itself.
 
 ## Build
 
@@ -34,17 +52,10 @@ This writes `dist/plugin.jar` and `dist/SHA256SUMS`; the same source, pin, versi
 the same JAR (the manifest records the JDK as `Created-By`). `sh scripts/test.sh` runs the
 source checks (workflow pins, pin guard, packaged contents, plugin contract, paths with spaces,
 reproducibility) in a temporary directory, not in `dist/`.
-`FLIXW_MUTATE_DIST` overrides the output directory. Publish both files as immutable release
-assets, then install the JAR explicitly from a tagged release:
-
-```sh
-./flixw plugin install acme-example 0.1.0 \
-  https://github.com/acme/acme-flixw-plugin/releases/download/v0.1.0/plugin.jar \
-  --sha256 "$(awk '/plugin.jar$/ { print $1 }' dist/SHA256SUMS)"
-```
-
-The install records the exact build in the project's `.flixw/lock.toml` when one exists.
-That record chooses an already-installed artifact; it never downloads a plugin by itself.
+`FLIXW_MUTATE_DIST` overrides the output directory. The owner publishes `plugin.jar`
+and `SHA256SUMS` together as immutable release assets. The tag-triggered `release`
+workflow builds them from the tagged source and pinned SDK revision; pushing a tag
+and publishing the release remain owner operations.
 
 ## Shell and report header
 
