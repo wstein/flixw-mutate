@@ -1,6 +1,6 @@
 # flixw-mutate
 
-Mutation testing for [Flix](https://flix.dev) projects, as a [flixw](https://github.com/wstein/flixw) plugin (`./flixw mutate`). Status: first version of the engine for functional code (design option 4, mutant schemata); Datalog mutation (option 6) has a first stage in the engine API (drop rule, drop fact, drop body atom; see below), no command-line option. Start with the [design document](docs/design/DESIGN.md). A typeset PDF is built by CI (`docs` workflow, `design-pdf` artifact) or locally with `sh scripts/docs.sh`.
+Mutation testing for [Flix](https://flix.dev) projects, as a [flixw](https://github.com/wstein/flixw) plugin (`./flixw plugin mutate`). Status: first version of the engine for functional code (design option 4, mutant schemata); Datalog mutation (option 6) has a first stage in the engine API (drop rule, drop fact, drop body atom; see below), no command-line option. Start with the [design document](docs/design/DESIGN.md). A typeset PDF is built by CI (`docs` workflow, `design-pdf` artifact) or locally with `sh scripts/docs.sh`.
 
 The plugin runs on Java 21 and consumes flixw ABI version 1.
 See [release notes](RELEASE_NOTES.md) for the v0.1.0 scope.
@@ -16,9 +16,9 @@ curl --fail --location --output SHA256SUMS \
 ./flixw plugin install mutate 0.1.0 \
   https://github.com/wstein/flixw-mutate/releases/download/v0.1.0/plugin.jar \
   --sha256 "$(awk '$2 == "plugin.jar" {print $1}' SHA256SUMS)"
-./flixw mutate --version
-./flixw mutate --help
-./flixw mutate
+./flixw plugin mutate --version
+./flixw plugin mutate --help
+./flixw plugin mutate
 ```
 
 `SHA256SUMS` supplies the digest of the published JAR; no digest is available until
@@ -75,7 +75,7 @@ The kit's cache (`KeyedStore`) is embedded but not used yet.
 ## Mutation run (option 4)
 
 ```sh
-./flixw mutate [--timeout-ms <ms>] [--no-selection] [--no-order] [--fail-on-survived]
+./flixw plugin mutate [--timeout-ms <ms>] [--no-selection] [--no-order] [--fail-on-survived]
 ```
 
 The project's `src/**/*.flix` files are mutated, its `test/**/*.flix` files and the `@Test` functions in all
