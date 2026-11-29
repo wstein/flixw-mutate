@@ -66,6 +66,11 @@ unzip -p "$fx/dist-ok/plugin.jar" META-INF/LICENSE | cmp -s - "$fx/repo/LICENSE"
 echo 'test: package.sh does not overwrite a META-INF/LICENSE of the SDK pin'
 export FLIXW_MUTATE_DIST="$work/dist"
 sh "$root/scripts/package.sh" 0.0.0-test >/dev/null
+# The installed manifest must claim the short command; otherwise flixw routes it to the compiler.
+command=$(unzip -p "$work/dist/plugin.jar" META-INF/MANIFEST.MF | tr -d '\r' | awk -F': ' '$1 == "Flixw-Plugin-Command" {print $2}')
+[ "$command" = mutate ] || { echo 'test: packaged manifest must declare Flixw-Plugin-Command: mutate' >&2; exit 1; }
+echo 'test: packaged manifest declares the mutate command'
+
 sh "$root/scripts/check-sdk-package.sh" "$work/dist/plugin.jar"
 sh "$root/scripts/test-plugin.sh" "$work/dist/plugin.jar" 0.0.0-test
 sh "$root/scripts/test-paths.sh"
