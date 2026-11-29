@@ -2,7 +2,7 @@
 
 Release preparation; the tag and release assets have not been published by this change.
 
-The first release provides `./flixw mutate` for functional Flix code. It uses mutant
+The first release provides `./flixw plugin mutate` for functional Flix code. It uses mutant
 schemata, baseline coverage to select tests, and test ordering within a run.
 `--no-selection`, `--no-order`, `--timeout-ms` and `--fail-on-survived` control the run.
 The report distinguishes killed, survived, not covered and timeout mutants; see the
