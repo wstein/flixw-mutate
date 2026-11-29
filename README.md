@@ -125,8 +125,8 @@ rows read as reached. Equal fact texts are likewise matched to all rows; a query
 reads `not covered`, and so is a `query` directly over a set of facts only (it looks like a query over a model).
 If the sources have Datalog rules or facts but the compiled program has no solver class (nothing solves them, or another Flix
 version names the class differently), every one reads `not covered` and the engine passes one line starting with `warning:` to
-its progress consumer (standard error in the plugin). The hook relies on Fixpoint3 internals: checked on Flix 0.79.0 and 0.80.0;
-lattices are not covered.
+its progress consumer (standard error in the plugin). The hook relies on Fixpoint3 internals: checked on Flix
+0.79.0, 0.80.0 and 0.81.0; lattices are not covered.
 
 Datalog mutants (engine API `Engine.Config.withDatalogMutants()`, which includes `withDatalog()`; off by default, no command-line
 option yet; first stage of option 6): for each rule one mutant that drops it and one per body atom that drops the atom
@@ -150,8 +150,8 @@ ones". Limits: a rule is found by its signature (head and body atom names), so t
 mutant to the solver (each is dropped or changed in every solve, and both rows report the same outcome); a rule of a query
 (`query p select ...`, head `$Result`) is not mutated; negation, guards, functionals, head variables and lattices are not
 operators of this stage. A test that throws outside a solve of a changed set (after it, for example on a
-result that the mutant emptied) is `killed`. UNKNOWN: Windows, Flix versions other than 0.79.0 and 0.80.0 (another version may name the
-solver class differently: no solver class means every rule and fact reads `not covered` and the warning above), provenance
+result that the mutant emptied) is `killed`. UNKNOWN: Windows, Flix versions other than 0.79.0, 0.80.0 and 0.81.0
+(another version may name the solver class differently: no solver class means every rule and fact reads `not covered` and the warning above), provenance
 (solves with `runSolverWithProvenance` were not tested), lattices, and whether the plugin's own JVM
 behaves as the test JVM does. Compared with the planted mutants of the solver-hook spike (`spikes/solver-hook/mutants.tsv`): 9 of
 its 12 (drop rule and drop atom) are compared and equal; the 3 negation flips have no operator here.
@@ -159,9 +159,11 @@ its 12 (drop rule and drop atom) are compared and equal; the 3 negation flips ha
 Datalog acceptance for [#28](https://github.com/wstein/flixw-mutate/issues/28): run
 `sh scripts/test-datalog-acceptance.sh` for the fixture, or add `--material` for the pinned Flix v0.79.0
 material at commit `36d923ca325dc466b28c63419667e6026a80f920` (the fetch script verifies
-`spikes/common/flix-material.sha256`). The compiler is selected independently: `fetch-flix.sh` defaults to 0.80.0
-(SHA-256 `0e9dec1e93071ada5eaba2e187499f0880b574e7e4ef62937d6f31c661c1fda0`);
-`FLIXW_FLIX_VERSION=0.79.0` selects the other pinned compiler. Both downloads are digest-checked. The material run
+`spikes/common/flix-material.sha256`). The compiler is selected independently: `fetch-flix.sh` defaults to 0.81.0
+(SHA-256 `8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74`);
+`FLIXW_FLIX_VERSION=0.79.0` or `FLIXW_FLIX_VERSION=0.80.0` selects a previous pinned compiler. All three downloads are
+digest-checked. CI runs the main suite on 0.81.0 and the engine fixtures and plugin checks on both previous versions.
+The material run
 compares every supported Datalog mutant of If, PSolve, Solve.Simple, Solve.Project and Stratification (lattice facts are
 listed and left out): the outcome of the selected run equals that of the full run, and the tests selected for a mutant
 are the tests whose solves the hook changes (each test alone under the mutant) for a rule or body atom, and at least those
@@ -180,7 +182,8 @@ not committed here.
 
 Not built yet: `Some`/`None`, `Ok`/`Err`, swapped match bodies, removed `do Op`, swapped operands, lattice
 operators, Datalog negation, guard and head-variable operators (option 6, later stages), PIT-format `mutations.xml`, equivalent-mutant filtering, dependencies from
-`flix.toml` packages. The compiler is reached by reflection in `FlixApi`. Engine fixtures have been tested on Flix 0.79.0 and 0.80.0; other versions are untested. Flix 0.80.0 makes `val` a keyword, so projects using it as an
+`flix.toml` packages. The compiler is reached by reflection in `FlixApi`. Engine fixtures have been tested on
+Flix 0.79.0, 0.80.0 and 0.81.0; other versions are untested. Flix 0.80.0 makes `val` a keyword, so projects using it as an
 identifier must rename it before compiling with that version.
 
 ## ABI and safety

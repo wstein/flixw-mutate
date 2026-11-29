@@ -19,7 +19,7 @@ package dev.flixw.mutate;
  * {@code flixwMutate} applies the active Datalog mutant to the set that enters the solver (properties {@code flixw.dlm.*},
  * see {@link Splice}); {@code flixwModel} records a fingerprint of the model that leaves it ({@code flixw.dl.models},
  * {@code flixw.dl.model.N}).
- * The module names Fixpoint3 internals (checked on Flix 0.79.0 and 0.80.0).
+ * The module names Fixpoint3 internals (checked on Flix 0.79.0, 0.80.0 and 0.81.0).
  */
 final class DatalogHook {
     static final String FILE = "FlixwDatalog.flix";
