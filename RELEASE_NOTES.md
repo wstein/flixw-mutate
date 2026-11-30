@@ -1,6 +1,6 @@
 # v0.1.0
 
-Release preparation; the tag and release assets have not been published by this change.
+Published as [v0.1.0](https://github.com/wstein/flixw-mutate/releases/tag/v0.1.0).
 
 The first release provides `./flixw mutate` for functional Flix code. It uses mutant
 schemata, baseline coverage to select tests, and test ordering within a run.
@@ -17,6 +17,7 @@ versions and Windows remain untested. Java 21 and a flixw compiler lock are requ
 The SDK kit is embedded at the source revision in `sdk-source.properties`; no SDK
 release is required for this plugin release.
 
-The release assets are `plugin.jar` and `SHA256SUMS`. Follow the
-[installation commands](README.md#install-v010) after publication. The owner creates
-the `v0.1.0` tag and release; this preparation does not authorize publication.
+The release assets are
+[`plugin.jar`](https://github.com/wstein/flixw-mutate/releases/download/v0.1.0/plugin.jar)
+and [`SHA256SUMS`](https://github.com/wstein/flixw-mutate/releases/download/v0.1.0/SHA256SUMS).
+Follow the [installation commands](README.md#install-v010).
