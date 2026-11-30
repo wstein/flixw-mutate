@@ -7,8 +7,8 @@ See [release notes](RELEASE_NOTES.md) for the v0.1.0 scope.
 
 ## Install v0.1.0
 
-The following commands apply after the owner publishes the `v0.1.0` release with
-`plugin.jar` and `SHA256SUMS`. Run them in a flixw project with a compiler lock:
+The published `v0.1.0` release includes `plugin.jar` and `SHA256SUMS`.
+Run the following commands in a flixw project with a compiler lock:
 
 ```sh
 curl --fail --location --output SHA256SUMS \
@@ -21,8 +21,8 @@ curl --fail --location --output SHA256SUMS \
 ./flixw mutate
 ```
 
-`SHA256SUMS` supplies the digest of the published JAR; no digest is available until
-that artifact has been built. The JAR declares `Flixw-Plugin-Command: mutate`, so installation enables the short
+`SHA256SUMS` supplies the digest of the published JAR.
+The JAR declares `Flixw-Plugin-Command: mutate`, so installation enables the short
 `./flixw mutate` command. `./flixw plugin mutate` remains available if a compiler
 command owns that name. The SDK classes are embedded, so installation does
 not require a separate SDK release.
